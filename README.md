@@ -28,7 +28,7 @@ Production output goes to `dist/`. Fonts and images are local; no external runti
 
 - Veleto identity, story, voice, audience hypothesis, palette, typography, taglines, and collection naming.
 - Still / Black, Ember / Maroon, and Form / Slate product copy; proposed notebook $19.99, optional pen $6.99 to $8.99, bundle $24.99 to $27.99 Ritual Sets; bundle and packaging strategy; manufacturer brief, RFQ draft, supplier questions, and sample tests.
-- Dark editorial storefront, notebook-and-pen presentation, cover opening and curved page turns, color selection, guided exploration, zoom/rotation, static fallback, scroll reveals, subtle parallax, white-ink animation, and a digital sketchpad.
+- Dark editorial storefront where the selected color tints the page sections; notebook-and-pen 3D presentation, cover opening and curved page turns, color selection, guided exploration, zoom/rotation, static fallback, a white-ink line animation, and a sketchpad drawn as an open dot-grid spread. Motion is limited to one hero entrance plus user-triggered interactions.
 - Ten short-video concepts, ten captions, five scripts, three announcements, three creator-outreach drafts, and a 30-day content calendar.
 - Waitlist/form copy, welcome email, three launch emails, survey questions, preorder readiness gates, and a first-week validation plan.
 - Today/supplier/sample task lists, startup cost scenarios, editable contribution calculator, 30-day operating plan, and founder approval checklist.

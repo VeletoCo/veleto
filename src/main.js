@@ -3,7 +3,8 @@ import { setupDrawing } from './drawing.js';
 import { submitInterest } from './email.js';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const colors={black:{name:'Black',swatch:'#252525',paper:'#282928'},maroon:{name:'Maroon',swatch:'#642735',paper:'#57232f'},slate:{name:'Slate',swatch:'#5b6161',paper:'#505657'}};
+// Paper tones are digital approximations of the rendered pages, used to tint the page sections.
+const colors={black:{name:'Black',swatch:'#2a2a2a',paper:'#262726'},maroon:{name:'Maroon',swatch:'#6a2132',paper:'#521c29'},slate:{name:'Slate',swatch:'#5c6668',paper:'#444d4f'}};
 const spreads=['Architectural studies','An object in mind','Notes to myself','Room for your ideas'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let saved;try{saved=sessionStorage.getItem('veloto-color');}catch{}
@@ -21,22 +22,22 @@ function update(next={}){
   $('#preferred-color').value=state.color;
   $('#open-book').textContent=`${state.open?'Close':'Open'} the notebook`;
   const names={black:'Still',maroon:'Ember',slate:'Form'};
-  const descriptions={black:'For the thoughts that need a little quiet.',maroon:'A warm beginning for your next idea.',slate:'A considered space for a fresh perspective.'};
-  $('#selection-description').textContent=`${names[state.color]} / ${col.name} selected. ${descriptions[state.color]}`;
+  const descriptions={black:'Black cover, charcoal pages.',maroon:'Deep wine cover and pages.',slate:'Blue-gray cover and pages.'};
+  $('#selection-description').textContent=`${names[state.color]} in ${col.name.toLowerCase()}. ${descriptions[state.color]}`;
   $('#selected-cta').textContent=`Join the ${col.name} waitlist`;
   ['cover','paper','pen'].forEach(v=>{const e=$(`#view-${v}`);e.classList.toggle('active',state.view===v);e.setAttribute('aria-pressed',String(state.view===v));});
   $('#spread-controls').hidden=!state.open||state.view==='pen';
   $('#prev-page').disabled=state.spread===0;$('#next-page').disabled=state.spread===3;
-  $('#spread-label').textContent=`0${state.spread+1} / 04 · ${spreads[state.spread]}`;
+  $('#spread-label').textContent=`${spreads[state.spread]}, ${state.spread+1} of 4`;
   $('#zoom-in').disabled=state.zoom>=1.55||staticMode;$('#zoom-out').disabled=state.zoom<=.75||staticMode;
   $('#rotate-left').disabled=$('#rotate-right').disabled=staticMode;
   const poster=$('#product-poster');poster.src=state.view==='pen'?'/images/pen.webp':`/images/${state.color}-${state.open?(state.spread?`spread-${state.spread}`:'open'):'closed'}.webp`;
   poster.alt=state.view==='pen'?'White gel-pen concept':`${col.name} notebook concept, ${state.open?'open with white-ink example sketches':'blank matte cover'}`;
   $('#paper-image').src=`/images/${state.color}-open.webp`;$('#paper-image').alt=`Open ${col.name.toLowerCase()} concept notebook with white-ink example sketches on matching paper`;
   const suffix=state.view==='pen'?'White-ink pen':state.open?spreads[state.spread]:'Closed cover';
-  announce(`${col.name} · ${suffix}${staticMode?' · Static view':''}`);model?.setState(state);
+  announce(`${col.name}, ${suffix.toLowerCase()}${staticMode?', static view':''}`);model?.setState(state);
 }
-$$('[data-swatches]').forEach(list=>{Object.entries(colors).forEach(([key,col])=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.setProperty('--swatch',col.swatch);b.dataset.color=key;b.setAttribute('aria-label',`Choose ${col.name}`);b.title=col.name;list.append(b);});});
+$$('[data-swatches]').forEach(list=>{Object.entries(colors).forEach(([key,col])=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.setProperty('--swatch',col.swatch);b.dataset.color=key;b.setAttribute('aria-label',`Choose ${col.name}`);b.innerHTML=`<span class="swatch-chip"></span><span class="swatch-name">${col.name}</span>`;list.append(b);});});
 $$('[data-color]').forEach(b=>b.addEventListener('click',()=>{stopIntro();update({color:b.dataset.color});}));
 $('#product-poster').addEventListener('load',e=>{shell.classList.add('has-poster');e.currentTarget.hidden=false;});
 function setStatic(enabled,message){staticMode=enabled;shell.classList.toggle('static-mode',enabled);$('#static-view').textContent=enabled?'3D view':'Static view';$('#static-view').setAttribute('aria-pressed',String(enabled));$('#drag-hint').hidden=enabled;update();if(message)announce(message);}
@@ -58,8 +59,8 @@ $('#rotate-left').addEventListener('click',()=>{stopIntro();model?.rotate(-1);})
 $('#viewer-stage').tabIndex=0;$('#viewer-stage').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stopIntro();model?.rotate(e.key==='ArrowLeft'?-1:1);}if(e.key==='Escape')exitGuide();});
 function returnToViewer(view){showView(view);$('#viewer-shell').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'});$(`#view-${view}`).focus({preventScroll:true});}
 $('#explore-paper').addEventListener('click',()=>returnToViewer('paper'));$('#inspect-pen').addEventListener('click',()=>returnToViewer('pen'));
-const guideSteps=[{title:'A quiet exterior.',copy:'A completely blank, smooth matte cover. The only thing to add is your own perspective.',view:'cover',zoom:1.15},{title:'Color, all the way through.',copy:'Matching paper, a fine white dot grid, and a lay-flat opening as a design target.',view:'paper',zoom:1},{title:'Leave a white line.',copy:'Original sample sketches show white marks on colored paper. Your pages start with only the dot grid.',view:'paper',zoom:1.15},{title:'The counterpart.',copy:'A minimal white-ink gel pen, included in the proposed set. Final ink performance awaits samples.',view:'pen',zoom:1.2}];
-function guideStep(index){guide=index;const s=guideSteps[index];$('#guided-panel').hidden=false;$('#guide-count').textContent=`0${index+1} / 04`;$('#guide-title').textContent=s.title;$('#guide-copy').textContent=s.copy;$('#guide-prev').disabled=index===0;$('#guide-next').textContent=index===3?'Finish':'Next';showView(s.view);update({zoom:s.zoom});}
+const guideSteps=[{title:'A plain cover.',copy:'Smooth, matte and unmarked, with rounded corners and a ribbon at the tail.',view:'cover',zoom:1.15},{title:'Color all the way through.',copy:'Pages match the cover, with a fine white dot grid. A lay-flat opening is the design target.',view:'paper',zoom:1},{title:'White on color.',copy:'The sketches show white ink on colored paper. Real pages start with only the dot grid.',view:'paper',zoom:1.15},{title:'The pen.',copy:'A slim white gel pen, sold alone or as a set. Ink performance will be tested on samples.',view:'pen',zoom:1.2}];
+function guideStep(index){guide=index;const s=guideSteps[index];$('#guided-panel').hidden=false;$('#guide-count').textContent=`${index+1} of 4`;$('#guide-title').textContent=s.title;$('#guide-copy').textContent=s.copy;$('#guide-prev').disabled=index===0;$('#guide-next').textContent=index===3?'Finish':'Next';showView(s.view);update({zoom:s.zoom});}
 function exitGuide(){guide=-1;$('#guided-panel').hidden=true;$('#start-guide').focus({preventScroll:true});}
 $('#start-guide').addEventListener('click',()=>{guideStep(0);$('#exit-guide').focus({preventScroll:true});});$('#guide-next').addEventListener('click',()=>guide===3?exitGuide():guideStep(guide+1));$('#guide-prev').addEventListener('click',()=>guideStep(Math.max(0,guide-1)));$('#exit-guide').addEventListener('click',exitGuide);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide>=0)exitGuide();});
