@@ -15,7 +15,7 @@ Node 20.19+ or 22.12+ is required by the installed Vite version. Node 24.16 was 
 - Founder’s kit: http://127.0.0.1:5174/launch-kit/
 - Downloadable project/kit: http://127.0.0.1:5174/launch-kit/downloads/veleto-launch-kit.zip
 
-The completed preview runs on port 5174 with the launch-kit route configured. If it stops, run the command above. No public deployment was made.
+The founder’s kit is internal. It is served only by the local dev server; production builds delete `dist/launch-kit/` (see `vite.config.js`), so it is never deployed and `npm run preview` does not include it either.
 
 ```sh
 npm run build
@@ -86,6 +86,6 @@ All Veleto prices, costs, demand targets, specifications, manufacturing quantiti
 
 Before collecting real interest, replace `submitInterest` with a request to a server endpoint backed by the chosen provider. Keep provider secrets on the server. Verify validation, rate limits, consent, duplicates, confirmation, unsubscribe, error handling, and deletion. Supply actual business/privacy/support details. Replace demo notices only after the full flow works.
 
-Before publishing a customer site, remove the founder-kit footer link and exclude `public/launch-kit/` from that deployment: it contains internal operating assumptions. Set the real canonical URL and raster social-preview URL. Before taking orders, approve physical samples, final contents/prices, shipping markets, order policies, and a credible delivery window. The supplied packaging graphic is not a manufacturing dieline. Font files and brand SVG text remain editable; confirm final outlines before print production.
+The founder-kit footer link has been removed and `public/launch-kit/` is excluded from production builds, because it contains internal operating assumptions. Before a wider launch, set the real canonical URL and raster social-preview URL. Before taking orders, approve physical samples, final contents/prices, shipping markets, order policies, and a credible delivery window. The supplied packaging graphic is not a manufacturing dieline. Font files and brand SVG text remain editable; confirm final outlines before print production.
 
 No supplier outreach, email campaign, ad purchase, service purchase, or inventory order was made.
