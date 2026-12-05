@@ -61,7 +61,7 @@ python scripts/package-kit.py
 npm run build
 ```
 
-`npm run assets` regenerates product renders from the model, not from a product photograph. `export-brand.mjs` uses the browser to export code-authored SVG artwork to PNG. Repackage after source or asset changes to keep the ZIP current. Unzip the archive, enter the `veleto` directory, then run `npm install` and `npm run dev`.
+`npm run assets` regenerates product renders from the model, not from a product photograph. Each render is saved as a lossless PNG (source for the launch kit and social templates) and a WebP that the storefront serves. `export-brand.mjs` uses the browser to export code-authored SVG artwork to PNG. Repackage after source or asset changes to keep the ZIP current. Unzip the archive, enter the `veleto` directory, then run `npm install` and `npm run dev`.
 
 ## Verification
 

@@ -30,9 +30,9 @@ function update(next={}){
   $('#spread-label').textContent=`0${state.spread+1} / 04 · ${spreads[state.spread]}`;
   $('#zoom-in').disabled=state.zoom>=1.55||staticMode;$('#zoom-out').disabled=state.zoom<=.75||staticMode;
   $('#rotate-left').disabled=$('#rotate-right').disabled=staticMode;
-  const poster=$('#product-poster');poster.src=state.view==='pen'?'/images/pen.png':`/images/${state.color}-${state.open?(state.spread?`spread-${state.spread}`:'open'):'closed'}.png`;
+  const poster=$('#product-poster');poster.src=state.view==='pen'?'/images/pen.webp':`/images/${state.color}-${state.open?(state.spread?`spread-${state.spread}`:'open'):'closed'}.webp`;
   poster.alt=state.view==='pen'?'White gel-pen concept':`${col.name} notebook concept, ${state.open?'open with white-ink example sketches':'blank matte cover'}`;
-  $('#paper-image').src=`/images/${state.color}-open.png`;$('#paper-image').alt=`Open ${col.name.toLowerCase()} concept notebook with white-ink example sketches on matching paper`;
+  $('#paper-image').src=`/images/${state.color}-open.webp`;$('#paper-image').alt=`Open ${col.name.toLowerCase()} concept notebook with white-ink example sketches on matching paper`;
   const suffix=state.view==='pen'?'White-ink pen':state.open?spreads[state.spread]:'Closed cover';
   announce(`${col.name} · ${suffix}${staticMode?' · Static view':''}`);model?.setState(state);
 }
