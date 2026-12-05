@@ -75,6 +75,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-l
 .swatch:hover{border-color:var(--rule-strong);color:var(--ink)}
 .swatch-chip{width:24px;height:24px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .swatch[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.color-picker.compact{margin-top:0}
+.compact .swatch-list{flex-wrap:nowrap}
 .compact .swatch{padding:5px}
 .compact .swatch-name{display:none}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:28px;margin-top:36px}
